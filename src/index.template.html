@@ -49,7 +49,72 @@
 @media(max-width:800px){.result-grid{grid-template-columns:minmax(0,1fr)}.getting-started{grid-template-columns:1fr;padding:26px}.motion-illustration{max-width:430px;width:100%;margin:auto}.review-tools{flex-wrap:wrap}#exportPanel .export-grid{grid-template-columns:1fr}.note-list{max-height:none}.note-editor>.button{width:auto}.result-grid>.side-stack{gap:0}.note-editor textarea{min-height:60px}.analysis-layout{grid-template-columns:1fr}}
 @media(max-width:600px){.main{padding:12px 12px 20px}.header-inner{padding:10px 12px}.brand-name{font-size:17px}.brand-meta{max-width:185px}.brand-mark,.brand-mark img{width:34px;height:34px}.version-badge{display:none}.getting-started{padding:24px 20px;gap:14px;margin-bottom:0}.capture-intro h2{margin-top:12px;font-size:28px}.capture-intro p{font-size:13px}.getting-actions{gap:8px}.getting-actions .button{flex:1;padding:10px;font-size:12px}.motion-illustration{padding:10px}.panel-head,.panel-body{padding:14px}.result-grid{gap:18px}.canvas-wrap{aspect-ratio:4/3;min-height:230px}.note-editor{border-top:1px solid var(--line);padding-top:16px}.review-tools .eyebrow{display:none}.review-tools .button-row{gap:6px}.review-tools .button{font-size:11px;padding:7px}.panel-title{font-size:16px}.transport-row{gap:6px}.transport-row .check-chip{font-size:11px}.export-grid .button-row{display:grid;grid-template-columns:1fr 1fr}.library-item{align-items:flex-start}.library-item-actions{flex-wrap:wrap}.filename-wrap span{font-size:9px;padding:0 5px}.app-header .brand-meta{font-size:9px}.header-actions{gap:0}.desktop-tabs{display:none}.record-layout{grid-template-columns:1fr}.camera-card{min-height:280px}dialog{max-height:calc(100dvh - 16px)}.dialog-head{padding:14px}.dialog-body{padding:14px}.app-mobile-bottom-item{min-height:54px}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}.analysis-layout .canvas-wrap{min-height:230px}.panel-head{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+
+    /* Browser Kitty header controls. Keep the touch targets on both layouts. */
+    [data-bk-actions] {
+      --bk-control-color: #666963;
+      --bk-control-hover: #20211f;
+      justify-content: flex-end;
+      align-items: center;
+      column-gap: 16px;
+    }
+    [data-bk-actions] > button[data-bk-action] {
+      box-sizing: border-box;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      box-shadow: none;
+      color: var(--bk-control-color);
+      font: 750 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: normal;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    [data-bk-actions] > [data-bk-action="help"] svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+    }
+    [data-bk-actions] > button[data-bk-action]:hover {
+      color: var(--bk-control-hover);
+      background: transparent;
+      box-shadow: none;
+    }
+    [data-bk-actions] > button[data-bk-action]:active { transform: none; opacity: .65; }
+    [data-bk-actions] > button[data-bk-action]:focus:not(:focus-visible) { outline: none; }
+    [data-bk-actions] > button[data-bk-action]:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -3px;
+    }
+    @media (max-width: 680px), (pointer: coarse) {
+      [data-bk-actions] { column-gap: 8px; }
+    }
+    @media (max-width: 440px) {
+      header .brand-name {
+        display: block;
+        font-size: 14px;
+        line-height: 1.2;
+        white-space: normal;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+      }
+      header .brand-name > :is(#brandName, .brand-title, [data-i18n="appName"]) {
+        display: inline;
+        white-space: normal;
+      }
+    }
+  </style>
 </head>
 <body class="has-mobile-bottom-bar has-mobile-page-tabs">
 <header class="app-header">
@@ -58,10 +123,10 @@
 <div aria-hidden="true" class="brand-mark"><img id="appBrandIcon" alt="" height="40" src="__APP_ICON_DATA_URI__" width="40"/></div>
 <div class="brand-copy"><p class="brand-name"><span id="brandName">Motion Notes</span><span class="version-badge" id="versionBadge">v2.0.0</span></p><p class="brand-meta" data-i18n="brandMeta">動きを骨格データとして記録・比較</p></div>
 </div>
-<div class="header-actions">
-<button aria-label="Switch language" class="language-button" id="languageButton" type="button">EN</button>
+<div class="header-actions" data-bk-actions>
 <button aria-label="読み込む" class="icon-button header-icon-button" data-i18n-aria-label="importTitle" data-i18n-title="importTitle" id="importButton" title="読み込む" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"></path><path d="M5 15v4h14v-4"></path></svg></button>
-<button aria-label="使い方と注意事項" class="icon-button header-icon-button" data-i18n-aria-label="helpTitle" data-i18n-title="helpTitle" id="helpButton" title="使い方と注意事項" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.8 9a2.35 2.35 0 1 1 3.72 1.9c-.92.67-1.52 1.12-1.52 2.1M12 17h.01"></path></svg></button>
+<button aria-label="英語に切り替え" class="language-button" id="languageButton" type="button" title="英語に切り替え" data-bk-action="language">EN</button>
+<button aria-label="使い方と注意事項" class="icon-button header-icon-button" data-i18n-aria-label="helpTitle" data-i18n-title="helpTitle" id="helpButton" title="使い方と注意事項" type="button" data-bk-action="help" aria-haspopup="dialog" aria-controls="helpDialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 1 1 3.72 1.9c-.92.67-1.52 1.12-1.52 2.1"/><path d="M12 17h.01"/></svg></button>
 </div>
 </div>
 </header>
@@ -212,7 +277,7 @@
 <dialog id="appConfirmDialog"><div class="dialog-head"><h2 id="appConfirmTitle">確認</h2><button aria-label="Close" class="icon-button" id="appConfirmClose" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div><div class="dialog-body"><p id="appConfirmMessage"></p></div><div class="dialog-actions"><button class="button" id="appConfirmCancel" type="button">キャンセル</button><button class="button primary" id="appConfirmOk" type="button">続ける</button></div></dialog>
 <dialog id="editNoteDialog"><div class="dialog-head"><h2 data-i18n="editNote">メモを編集</h2><button type="button" class="icon-button" data-close-dialog="editNoteDialog" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="dialog-body"><label for="editNoteText" data-i18n="noteTextLabel"></label><textarea class="textarea-input" id="editNoteText" maxlength="240" rows="4"></textarea></div><div class="dialog-actions"><button class="button" data-close-dialog="editNoteDialog" data-i18n="cancel"></button><button class="button primary" id="saveNoteEdit" data-i18n="save"></button></div></dialog><dialog id="renameDialog"><div class="dialog-head"><h2 data-i18n="renameRecording">記録名を変更</h2><button aria-label="Close" class="icon-button" data-close-dialog="renameDialog" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div><div class="dialog-body"><div class="field"><span data-i18n="name">名前</span><input class="text-input" id="renameInput" maxlength="80" type="text"/></div></div><div class="dialog-actions"><button class="button" data-close-dialog="renameDialog" data-i18n="cancel" type="button">キャンセル</button><button class="button primary" data-i18n="save" id="renameSaveButton" type="button">保存</button></div></dialog>
 <!-- APP:HELP:BEGIN -->
-<dialog id="helpDialog"><div class="dialog-head"><h2 data-i18n="helpTitle">使い方と注意事項</h2><button type="button" class="icon-button" data-close-dialog="helpDialog" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="dialog-body"><h3 data-i18n="navCapture"></h3><p data-i18n="newHelpCapture"></p><h3 data-i18n="navReview"></h3><p data-i18n="newHelpReview"></p><h3 data-i18n="exportTitle"></h3><p data-i18n="newHelpExport"></p><h3 data-i18n="privacyStrong"></h3><p data-i18n="newHelpPrivacy"></p><h3 data-i18n="limitations"></h3><p data-i18n="newHelpLimit"></p><p data-i18n="newHelpStorage"></p><button type="button" class="button" data-close-dialog="helpDialog" data-i18n="close">閉じる</button></div></dialog>
+<dialog id="helpDialog" data-bk-panel="help"><div class="dialog-head"><h2 data-i18n="helpTitle">使い方と注意事項</h2><button type="button" class="icon-button" data-close-dialog="helpDialog" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="dialog-body"><h3 data-i18n="navCapture"></h3><p data-i18n="newHelpCapture"></p><h3 data-i18n="navReview"></h3><p data-i18n="newHelpReview"></p><h3 data-i18n="exportTitle"></h3><p data-i18n="newHelpExport"></p><h3 data-i18n="privacyStrong"></h3><p data-i18n="newHelpPrivacy"></p><h3 data-i18n="limitations"></h3><p data-i18n="newHelpLimit"></p><p data-i18n="newHelpStorage"></p><button type="button" class="button" data-close-dialog="helpDialog" data-i18n="close">閉じる</button></div></dialog>
 <!-- APP:HELP:END -->
 <footer><div class="build-info"><span><strong id="footerName">Pose Studio</strong></span><span>v<span id="footerVersion">1.1.0</span></span><span id="buildDate">—</span><span data-i18n="footerLocal">完全ローカル処理</span></div></footer>
 </body>  <script>
@@ -234,7 +299,7 @@
     for(const [lang,values] of Object.entries({"ja": {"newHelpCapture": "動画を選ぶか、カメラを開始して短い動きを記録します。1人・5分以内が対象です。動画と推定モデルは端末内で処理します。先にサンプルで操作を試すこともできます。", "newHelpReview": "再生速度や再生位置を変えて骨格の動きを見返します。「この瞬間にメモ」で時間付きのメモを24件まで残せます。メモを押すとその位置へ移動。鉛筆ボタンで文章を編集できます。削除は「元に戻す」で取り消せます。詳しく見たいときは関節分析・2本の比較・基準保存を開きます。", "newHelpExport": "HTMLは再生機能とメモ入りで、そのまま渡せます。PNGはメモしたポーズの一覧（メモがなければ6場面）、JSONは読み戻し用バックアップ、CSVは骨格座標です。保存前にファイル名を変更できます。", "newHelpPrivacy": "元映像・音声を保存したり送信したりしません。骨格とメモはこのブラウザに保存します。骨格データも個人の動きを表す情報です。匿名化を保証しません。共有前に内容を確認してください。", "newHelpLimit": "関節や3D座標・比較値は推定です。正しいフォームの判定や医療・精密計測には使えません。暗さ・遮蔽・撮影方向で結果が変わります。認識できない区間は空白になります。動画の対応形式はブラウザによります。カメラはHTTPSやブラウザの許可が必要な場合があります。", "newHelpStorage": "ブラウザのデータ削除や保存容量不足で記録が失われることがあります。大切な記録はJSONで保存してください。旧Pose StudioのJSONと基準ファイルも読み込めます。同じ配信元で使う場合は既存のブラウザ保存データを引き継ぎます。", "limitations": "できないこと・注意点", "close": "閉じる"}, "en": {"newHelpCapture": "Select a local video or start the camera to record a short movement. One person, up to five minutes. Video and inference stay on your device. Try the sample to explore first.", "newHelpReview": "Seek or slow playback to inspect the skeleton. Add up to 24 timestamped notes. Select a note to revisit that moment; use its pencil button to edit the text; deleted notes can be undone. Joint analysis, comparison and saved references remain available as optional tools.", "newHelpExport": "HTML includes playback and notes. PNG creates a sheet of marked poses (six moments when no notes exist). JSON is a restorable backup; CSV contains landmark coordinates. Edit the filename before saving.", "newHelpPrivacy": "No source video or audio is saved or uploaded. Landmarks and notes are saved in this browser. Pose data still represents personal movement and is not guaranteed anonymous. Review it before sharing.", "newHelpLimit": "Angles, world coordinates and similarity values are estimates, not coaching judgments, medical advice or precision measurements. Lighting, occlusion and viewpoint affect results. Missing detections appear as gaps. Video codec support depends on your browser. Camera access may require HTTPS and permission.", "newHelpStorage": "Browser data clearing or storage limits can lose recordings. Keep JSON backups. Legacy Pose Studio JSON and reference files are supported; browser storage is retained when using the same origin.", "limitations": "Limitations & notes", "close": "Close"}}))Object.assign(I18N[lang],values);
     Object.assign(I18N.ja,{editNote:'メモを編集'});Object.assign(I18N.en,{editNote:'Edit note'});
     let language=(()=>{try{return localStorage.getItem(`${APP_CONFIG.slug}:language`)||((navigator.language||'').toLowerCase().startsWith('ja')?'ja':'en')}catch{return 'ja'}})();const tr=k=>I18N[language]?.[k]??I18N.en[k]??k;
-    function applyLanguage(){document.documentElement.lang=language;$('#appMobileBottomBar')?.setAttribute('aria-label',language==='ja'?'モバイルナビゲーション':'Mobile navigation');$$('[data-i18n]').forEach(e=>e.textContent=tr(e.dataset.i18n));$$('[data-i18n-title]').forEach(e=>e.title=tr(e.dataset.i18nTitle));$$('[data-i18n-aria-label]').forEach(e=>e.setAttribute('aria-label',tr(e.dataset.i18nAriaLabel)));$('#languageButton').textContent=language==='ja'?'EN':'JA';document.title=APP_CONFIG.name;populateMetricSelect();renderRecordingLists();renderSelectedRecording();renderReferenceList();renderAnalysis();renderComparisonCurrent();updateRuntimeLabels();updateCaptureGuidance();try{localStorage.setItem(`${APP_CONFIG.slug}:language`,language)}catch{}}
+    function applyLanguage(){document.documentElement.lang=language;$('#appMobileBottomBar')?.setAttribute('aria-label',language==='ja'?'モバイルナビゲーション':'Mobile navigation');$$('[data-i18n]').forEach(e=>e.textContent=tr(e.dataset.i18n));$$('[data-i18n-title]').forEach(e=>e.title=tr(e.dataset.i18nTitle));$$('[data-i18n-aria-label]').forEach(e=>e.setAttribute('aria-label',tr(e.dataset.i18nAriaLabel)));$('#languageButton').textContent=language==='ja'?'EN':'JA';$('#languageButton').title = language === 'ja' ? '英語に切り替え' : 'Switch to Japanese';$('#languageButton').setAttribute('aria-label', $('#languageButton').title);document.title=APP_CONFIG.name;populateMetricSelect();renderRecordingLists();renderSelectedRecording();renderReferenceList();renderAnalysis();renderComparisonCurrent();updateRuntimeLabels();updateCaptureGuidance();try{localStorage.setItem(`${APP_CONFIG.slug}:language`,language)}catch{}}
 
     const AppToast=(()=>{const root=$('#appToast'),msg=$('#appToastMessage'),action=$('#appToastAction');let timer=0,fn=null;function dismiss(){clearTimeout(timer);root.classList.remove('show');fn=null}function show({message='',actionLabel='',onAction=null,duration=3200}={}){clearTimeout(timer);msg.textContent=message;fn=typeof onAction==='function'?onAction:null;action.textContent=actionLabel;action.hidden=!fn||!actionLabel;root.classList.add('show');if(duration>0)timer=setTimeout(dismiss,duration)}action.addEventListener('click',()=>{const x=fn;dismiss();x?.()});return{show,dismiss}})();window.AppToast=AppToast;
     const AppConfirm=(()=>{const d=$('#appConfirmDialog'),title=$('#appConfirmTitle'),msg=$('#appConfirmMessage'),cancel=$('#appConfirmCancel'),ok=$('#appConfirmOk');let resolveFn=null,focus=null;function finish(v){if(!d.open)return;d.close();const r=resolveFn;resolveFn=null;if(focus?.focus)focus.focus({preventScroll:true});r?.(v)}$('#appConfirmClose').onclick=()=>finish(false);cancel.onclick=()=>finish(false);ok.onclick=()=>finish(true);d.addEventListener('cancel',e=>{e.preventDefault();finish(false)});return{ask({title:t,message:m,confirmLabel,cancelLabel,tone}={}){if(d.open)finish(false);title.textContent=t||tr('confirmTitle');msg.textContent=m||'';cancel.textContent=cancelLabel||tr('cancel');ok.textContent=confirmLabel||tr('confirmDelete');ok.classList.toggle('danger',tone==='danger');ok.classList.toggle('primary',tone!=='danger');focus=document.activeElement;return new Promise(r=>{resolveFn=r;d.showModal();setTimeout(()=>cancel.focus(),0)})}}})();window.AppConfirm=AppConfirm;
