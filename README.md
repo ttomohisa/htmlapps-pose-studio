@@ -38,6 +38,8 @@ Angles, 3D coordinates and comparison values are estimates, not coaching judgmen
 
 ## Development
 
+Run `node scripts/check-mediapipe-distribution.cjs` after building. A match reuses the [MediaPipe review](docs/LLM_WORKFLOW.md#mediapipe) for this app. Use `--inputs` for an optional offline check before building.
+
 On Windows, run `build-standalone.bat`. Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/check-repository.ps1` for checks. Edit `src/index.template.html` and rebuild; never hand-edit generated HTML.
 
 See [template migration](docs/TEMPLATE_MIGRATION.md) and [verification](docs/VERIFICATION.md). Dependencies are pinned and integrity-checked. Tests are in `tests/`.
