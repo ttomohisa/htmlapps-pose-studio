@@ -1,0 +1,20 @@
+{
+  "license": "MIT License",
+  "licenseHeading": "MIT License",
+  "copyright": "Copyright (c) 2026 ttomohisa",
+  "repository": "",
+  "includeNotices": true,
+  "bundled": [
+    {
+      "name": "@mediapipe/tasks-vision 1.0.1 (Apache-2.0)",
+      "file": "licenses/bundled/Apache-2.0.txt",
+      "sha256": "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b"
+    }
+  ],
+  "sources": [
+    {
+      "component": "@mediapipe/tasks-vision 1.0.1",
+      "sha256": "ee318eaa3d42230aa10910d114faf2a488c577c4e4d33c7cb04126924aca505f"
+    }
+  ]
+}

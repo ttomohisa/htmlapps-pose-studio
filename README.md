@@ -45,3 +45,7 @@ See [template migration](docs/TEMPLATE_MIGRATION.md) and [verification](docs/VER
 ## License
 
 MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for MediaPipe and model notices.
+
+## Version and licensing
+
+In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard. Review the separate credits and licenses for bundled software or assets.
