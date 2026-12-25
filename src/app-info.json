@@ -6,15 +6,25 @@
   "includeNotices": true,
   "bundled": [
     {
-      "name": "@mediapipe/tasks-vision 1.0.1 (Apache-2.0)",
+      "name": "@mediapipe/tasks-vision 1.5.0 — LICENSE",
+      "file": "licenses/bundled/MediaPipe-LICENSE.txt",
+      "sha256": "0069866dda2cc4556045283a185467f755160c6c169530439ef86dc0302e6259"
+    },
+    {
+      "name": "@mediapipe/tasks-vision 1.5.0 — NOTICE",
+      "file": "licenses/bundled/MediaPipe-NOTICE.txt",
+      "sha256": "c0a8472639837c0ccefc72068fbc8fd4abb01d20e5fe26fb5d39a306ae2400f8"
+    },
+    {
+      "name": "Pose Landmarker Lite (Apache-2.0)",
       "file": "licenses/bundled/Apache-2.0.txt",
       "sha256": "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b"
     }
   ],
   "sources": [
     {
-      "component": "@mediapipe/tasks-vision 1.0.1",
-      "sha256": "ee318eaa3d42230aa10910d114faf2a488c577c4e4d33c7cb04126924aca505f"
+      "component": "@mediapipe/tasks-vision 1.5.0",
+      "sha256": "a7c5ae711487d0d68b30d8d725d8fd468f89b3573a80d37d22879cab57db1350"
     }
   ]
 }

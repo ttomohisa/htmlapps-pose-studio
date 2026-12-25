@@ -1,3 +1,14 @@
+# Verification — Motion Notes 2.0.1
+
+Local Windows checks on 2026-12-25, ahead of release. See [the distribution review](MEDIAPIPE_1.5.0.md).
+
+- PowerShell syntax, repository build, integrity, self-extractor and offline distribution checks passed. The latter verifies the npm notices, modified JS, unmodified loader, WASM, model and both CSPs.
+- The compressed launcher previously blocked local WASM startup. Reproduced with a video import, then verified both offline HTML variants and the local HTTP page. Chromium exported 18 samples with 33 landmarks and 33 world landmarks on each sample of a 1.5-second test clip. No remote request, CSP violation or page error was observed. A file-backed virtual camera reached recognition and released its stream on stop.
+- Eleven data contract checks passed. The Chromium workflow covered notes, undo and reload, comparison, malformed import isolation, language changes, downloads (JSON, CSV, HTML and PNG), the exported viewer, mobile layout and the compressed launcher.
+- Negative checks on copies of the output rejected missing or truncated notices, altered JS, loader or WASM, and policies that blocked Blob reads, disabled WASM or allowed remote fetches or general JS evaluation.
+
+The test clip repeated one pose image. These checks establish inference and export behavior, without measuring tracking accuracy or physical-device performance.
+
 # Verification — Motion Notes 2.0.0
 
 Date: 2026-10-08 JST. Source: supplied v1.1.0 ZIP. No public deployment or remote CI run was performed.

@@ -1,4 +1,4 @@
-Motion Notes / 動きのノート 2.0.0
+Motion Notes / 動きのノート 2.0.1
 
 まず pose-studio.html をブラウザで開いてください。
 サンプルの動きで、メモ追加とHTML・PNG保存をすぐ試せます。
@@ -10,4 +10,4 @@ Windowsでビルド: build-standalone.bat
 検証結果: docs/VERIFICATION.md
 
 Pose Studioから名称と構成を変更しましたが、旧JSON・基準データを読み込めます。
-公開・PR・マージは行っていません。
+MediaPipe 1.5.0 の公式通知は、ヘルプの「アプリ情報」からオフラインで読めます。

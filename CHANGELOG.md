@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 2.0.1 — 2026-12-25
 
+- Bundle the official Tasks Vision 1.5.0 LICENSE and NOTICE for offline reading. Keep the original model and pin the npm release, JS, WASM and notices together.
+- Remove the SDK usage logger during the build, verify the modified module and retain the existing local-only CSP.
+- Allow local Blob reads and WebAssembly compilation in the compressed launcher. Fix inference after offline decompression while keeping HTTP and HTTPS blocked.
+- Fix the dependency updater so a selected package ID can be synchronized in PowerShell.
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
 - Add a version-only copy action with a manual fallback when clipboard access is denied.
 

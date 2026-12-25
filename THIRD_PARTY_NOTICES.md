@@ -1,15 +1,16 @@
-# Third-Party Notices
-
-Pose Studio bundles the following third-party components into generated standalone HTML releases.
+# Third-party notices — Motion Notes 2.0.1
 
 ## MediaPipe Tasks Vision
 
-- Package: `@mediapipe/tasks-vision`
-- Version: `1.0.1`
-- License: Apache License 2.0
-- Project: https://ai.google.dev/edge/mediapipe
+This HTML embeds selected files from [`@mediapipe/tasks-vision@1.5.0`](https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-1.5.0.tgz) (Apache-2.0). The upstream [LICENSE](licenses/bundled/MediaPipe-LICENSE.txt) and [NOTICE](licenses/bundled/MediaPipe-NOTICE.txt) are included in Help → App information.
 
-The JavaScript module and required WebAssembly support files are taken from the exact npm package version declared in `dependencies.json` and embedded at build time.
+- npm archive SHA-256 `a7c5ae711487d0d68b30d8d725d8fd468f89b3573a80d37d22879cab57db1350`
+- SIMD WASM SHA-256 `19a52123f13011bc106556d5c40f5deda922e01220ebb9acca9b2c7292bd0122`
+- JavaScript loader SHA-256 `67b4ad679449712b3711f2979a580f893980e05e6ccec74c89149094387ed8b4`
+
+Browser Kitty modified `vision_bundle.mjs` to remove the usage logger and the source map reference. A modification notice precedes the embedded module. The original notices describe the upstream SDK. The WASM, loader and model are unmodified. Both HTML variants read local Blob URLs and prohibit external network connections through CSP.
+
+The package NOTICE lists Eigen and its [source repository](https://eigen.googlesource.com/mirror/). The [source referenced by the MediaPipe workspace](https://eigen.googlesource.com/mirror/+/ea13a98decd497a8c5588fb5de71b57bcf10d864) is available as a [download](https://gitlab.com/libeigen/eigen/-/archive/ea13a98decd497a8c5588fb5de71b57bcf10d864/eigen-ea13a98decd497a8c5588fb5de71b57bcf10d864.tar.gz). The precise source, patches and exhaustive transitive notice mapping for the compiled npm WASM remain **UNVERIFIED**. See [the comparison, hashes and limits](docs/MEDIAPIPE_1.5.0.md).
 
 ## MediaPipe Pose Landmarker Lite model
 
@@ -22,12 +23,8 @@ The JavaScript module and required WebAssembly support files are taken from the 
 
 The model is downloaded only during the build and is then embedded into the generated HTML. Runtime model download is not used.
 
-## Runtime network note
+See [the model license basis](https://github.com/google-ai-edge/mediapipe/issues/6355#issuecomment-5997480830) and the [bundled terms](licenses/bundled/Apache-2.0.txt).
 
-Pose Studio's application CSP permits `connect-src blob:` only so the embedded runtime can read in-memory Blob URLs for WASM/model initialization. HTTP and HTTPS runtime connections are not permitted. This also prevents third-party runtime code from transmitting metrics to external endpoints.
+## Application code
 
-See the upstream projects for the complete Apache License 2.0 terms and notices. The Pose Studio application code remains licensed under this repository's MIT License.
-
-## Local privacy modification (Motion Notes 2.0.0)
-
-The pinned MediaPipe tasks-vision 1.0.1 JavaScript bundle is modified at build time to disable construction of its periodic telemetry sender. The exact-match transformation is documented in `build-standalone.ps1` and fails on unexpected upstream code. Downloaded archives are checked against the original lock before transformation. Inference and model contents are otherwise unchanged. This modification is distributed under the same Apache-2.0 license and is not an upstream MediaPipe release.
+Motion Notes application code is distributed under the [MIT License](LICENSE). Third-party components retain their own licenses and notices.

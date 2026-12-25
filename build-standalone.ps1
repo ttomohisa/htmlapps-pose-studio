@@ -7,6 +7,7 @@ param(
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 Set-StrictMode -Version Latest
+. (Join-Path $PSScriptRoot "scripts/mediapipe-runtime.ps1")
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -346,6 +347,7 @@ foreach ($dependency in $dependencies) {
   }
 
   $package = Get-NpmPackage ([string]$dependency.package) ([string]$dependency.version) $lockedSha256 $lockedIntegrity
+  if ($id -eq "mediapipe-vision") { $visionReview = Assert-VisionPackage $package $dependency }
   $dependencyAssets = [ordered]@{}
   $manifestAssets = @()
   $assetKeys = @{}
@@ -360,17 +362,8 @@ foreach ($dependency in $dependencies) {
     if ($asset.PSObject.Properties.Name -contains "stripSourceMapComment") { $strip = [bool]$asset.stripSourceMapComment }
     $bytes = Get-AssetBytes $assetPath $strip
     if ($id -eq "mediapipe-vision" -and $key -eq "module") {
-      # MediaPipe 1.0.1 creates a periodic telemetry sender even for local models.
-      # Replace ONLY the sender construction; retain inference and CSP protection.
-      $moduleText = [System.Text.Encoding]::UTF8.GetString($bytes)
-      $telemetryConstructor = 'this.l=new Fh(r)'
-      if (([regex]::Matches($moduleText, [regex]::Escape($telemetryConstructor))).Count -ne 1) {
-        throw "MediaPipe privacy transform no longer matches. Review the pinned runtime before building."
-      }
-      $moduleText = $moduleText.Replace($telemetryConstructor, 'this.l={error:true,close(){},flush(){}}')
-      $bytes = [System.Text.Encoding]::UTF8.GetBytes($moduleText)
+      $bytes = Get-PrivateVisionModule $bytes $visionReview
     }
-
     $configuredMime = ""
     if ($asset.PSObject.Properties.Name -contains "mime") { $configuredMime = [string]$asset.mime }
     $mime = if ([string]::IsNullOrWhiteSpace($configuredMime)) { Get-MimeType $assetPath } else { $configuredMime }

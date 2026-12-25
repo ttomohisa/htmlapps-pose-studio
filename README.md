@@ -44,7 +44,7 @@ See [template migration](docs/TEMPLATE_MIGRATION.md) and [verification](docs/VER
 
 ## License
 
-MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for MediaPipe and model notices.
+The app uses MIT. Help → App information includes the official MediaPipe Tasks Vision 1.5.0 LICENSE and NOTICE and the Pose Landmarker Lite license. We disabled the SDK usage logger. See [third-party notices](THIRD_PARTY_NOTICES.md) and [what we verified about the compiled runtime](docs/MEDIAPIPE_1.5.0.md).
 
 ## Version and licensing
 
