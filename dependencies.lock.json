@@ -5,8 +5,9 @@
     {
       "id": "mediapipe-vision",
       "package": "@mediapipe/tasks-vision",
-      "version": "1.0.1",
-      "integrity": "sha512-rvRE2FmAZ6ZxKSw7wq+e+jQDpN3t1B/tD2mJz9SmAzb1msoDkd4dMoE4wAh8Z30Um0PQwLiHr9QtomhmXk3aUQ=="
+      "version": "1.5.0",
+      "tarballSha256": "a7c5ae711487d0d68b30d8d725d8fd468f89b3573a80d37d22879cab57db1350",
+      "integrity": "sha512-xO/MMBsBGxJAdFMWOh4B95tPC4sP1p7qIYL3M3Is69r/h7/Vc0dfYAj4+MQRXQDG8TwwPzflgldiH/2FGrX6EQ=="
     }
   ]
 }

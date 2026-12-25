@@ -98,7 +98,7 @@ Blob URLs are revoked after script/module loading and on page exit. Gzip assets 
 
 ## Runtime security boundary
 
-The default Content Security Policy blocks ordinary fetch/XHR/WebSocket-style runtime connections with `connect-src 'none'`. It also blocks frames, objects, forms, and external base URLs. Inline CSS and JavaScript are allowed because the release is intentionally one HTML document. Embedded scripts and workers may be loaded through `blob:` URLs. An application that intentionally uses peer-to-peer WebRTC DataChannels may still keep this CSP and the fully serverless `iceServers: []` design; its privacy copy must distinguish “no server/cloud transfer” from “no data leaves this device.”
+Motion Notes and its self-extractor allow `connect-src blob:` and `'wasm-unsafe-eval'` so the in-memory model and WASM work offline. Both policies apply to the unpacked app. Neither permits ordinary HTTP, HTTPS or WebSocket connections. The exported read-only viewer needs no inference engine and keeps `connect-src 'none'`.
 
 Static scanning is a guardrail, not a proof. Browser developer tools should still be used to verify that the generated app makes no unexpected request.
 
@@ -111,3 +111,7 @@ Keep source in one HTML while it remains understandable. When an app grows subst
 - No runtime external resource.
 - Clear state ownership.
 - A build that fails on missing input.
+
+### Local inference distribution
+
+The archive and selected package files are checked before modification. `scripts/mediapipe-runtime.ps1` removes the usage logger in the JS module, verifies the output and leaves the loader and WASM intact. Help embeds the official license files. See [the 1.5.0 review](MEDIAPIPE_1.5.0.md) for hashes, source references and limits. Run `node scripts/check-mediapipe-distribution.cjs` after building to inspect the HTML independently.

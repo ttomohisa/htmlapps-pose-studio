@@ -3,7 +3,7 @@
   "name": "Motion Notes",
   "nameJa": "動きのノート",
   "slug": "pose-studio",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Capture movement as landmarks, annotate moments, and save a portable movement notebook without source footage.",
   "descriptionJa": "動きを骨格で記録し、気になる瞬間にメモを付けて持ち出せるノート。元映像は保存しません。",
   "defaultLanguage": "auto",

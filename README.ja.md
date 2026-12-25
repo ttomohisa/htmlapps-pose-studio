@@ -44,7 +44,7 @@ Windowsでは `build-standalone.bat`。検査は `powershell.exe -NoProfile -Exe
 
 ## ライセンス
 
-MIT。MediaPipe等は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
+アプリ本体はMITライセンスです。「ヘルプ」→「アプリ情報」で、MediaPipe Tasks Vision 1.5.0の公式LICENSE・NOTICEとPose Landmarker Liteのライセンスをオフラインで確認できます。SDKの利用統計送信処理は削除しました。[第三者通知](THIRD_PARTY_NOTICES.md)と[実行ファイルの出所に関する確認範囲](docs/MEDIAPIPE_1.5.0.md)を参照してください。
 
 ## バージョンとライセンス
 

@@ -48,3 +48,10 @@ Before release, retain or regenerate:
 - `assets/screenshot-mobile.png` — smartphone layout
 
 Also inspect `dist/build-size-report.json` because the embedded pose runtime, WASM, and model make Pose Studio substantially larger than a dependency-free Browser Kitty app.
+
+## MediaPipe 1.5.0 in both distributions
+
+1. Build from the pinned archive. Run `node scripts/check-mediapipe-distribution.cjs` to compare the actual embedded bytes, notices and CSPs.
+2. Disconnect the network. Open the readable and compressed HTML separately. In Japanese and English, open Help → App information → Bundled licenses and credits. Expand the 1.5.0 LICENSE and NOTICE. Confirm the text scrolls on a narrow screen, includes the Eigen source reference and can be closed.
+3. Load a local test video containing a person. Verify inference and export, including after decompression. Reject CSP violations, remote requests, a missing final result or an empty output. A visible start page alone cannot establish inference readiness.
+4. With a test camera, verify start, recognition, stop and track shutdown. Do not treat synthetic inputs as field-accuracy or endurance evidence.
