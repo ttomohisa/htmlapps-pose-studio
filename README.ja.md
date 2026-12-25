@@ -38,6 +38,8 @@ Chromium系を主な対象とします。カメラはHTTPSや利用許可が必�
 
 ## 開発
 
+ビルド後に `node scripts/check-mediapipe-distribution.cjs` を実行すると、同じ構成なら[MediaPipe の確認記録](docs/LLM_WORKFLOW.md#mediapipe)を再利用できます。ビルド前に設定だけを照合する場合は `--inputs` を付けます。
+
 Windowsでは `build-standalone.bat`。検査は `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/check-repository.ps1`。`src/index.template.html` を編集して再ビルドします。生成HTMLを手修正しないでください。
 
 テンプレート更新の詳細は [移行記録](docs/TEMPLATE_MIGRATION.md)、実施した確認は [検証結果](docs/VERIFICATION.md)。モデル・依存は固定し、ビルド時に整合性を検証します。

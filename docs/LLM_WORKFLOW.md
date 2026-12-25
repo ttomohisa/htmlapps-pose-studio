@@ -43,9 +43,18 @@ Provide concrete details instead of style adjectives:
 - hide missing functionality behind non-working buttons.
 - modify generated files in `dist/` instead of source.
 
+## MediaPipe
+
+通常の機能修正やアプリの版上げで、同じ SDK の承認を取り直す必要はありません。古い調査メモは当時の記録です。[1.5.0 の確認記録](MEDIAPIPE_1.5.0.md) を参照してください。
+
+- 作業前に設定だけを見たい場合は `node scripts/check-mediapipe-distribution.cjs --inputs`。ネット接続やビルドは不要です。`INPUTS MATCH` は設定と同梱文書の一致を示します。
+- 通常のビルド後は `node scripts/check-mediapipe-distribution.cjs`。`DISTRIBUTION MATCH` なら、このアプリで同じ SDK、加工済み JS、ローダー、WASM、モデル、通知を使用しています。圧縮版の復元結果と両方の通信制限も検査します。通常の動作テストへ進んでください。
+- 不一致なら差分を調べ、ファイルの取り違えや同梱漏れを直して再検査します。合格させるためにハッシュを書き換えないでください。
+- SDK やモデルの差し替え、変更した送信防止処理、配布条件に影響する新情報などは該当部分だけを調査します。開発側で解決できずオーナーの判断が必要な場合に限り、変更点・影響・推奨案を一度に伝えます。他のアプリや別の配布物に判断を流用しません。
+
 ## Review checkpoints
 
-Ask for a review at these natural boundaries:
+Check these as part of the work. Report results together and avoid asking the user to sign off on each step.
 
 - Product state model is implemented.
 - Main interaction is working on desktop.
